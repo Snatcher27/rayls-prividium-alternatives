@@ -1,0 +1,3 @@
+sovereign: token contract holds (locked) 100000000000000000000
+public chain total txs in 425 blocks: 57
+sovereign total txs in 408 blocks: 159

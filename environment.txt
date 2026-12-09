@@ -1,0 +1,15 @@
+rayls-sovereign-cli commit: c356f9211b168c643d8f25d26df709af7dc4dd92 (2026-08-26T10:51:13+03:00)
+Rayls CLI v0.0.1
+Commit: unknown
+Built: unknown
+
+Images:
+postgres:17.3-bookworm postgres@sha256:0321e2252ebfeecb8bc1a899755084d29bce872953e1a5a3e25ec0860b739098 created=2025-02-16T19:03:06Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d created=2026-08-21T14:50:22.94556938Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos@sha256:52734b37fa920f29323b96b779cbb39866b85fbdd0ea70a30b2107c16109da5e created=2026-08-21T12:26:12.40034588Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats@sha256:c534333e55890d0c70882bd4092ddb0ece95c3910a285d0b23baf7eb5c9486ba created=2026-07-30T11:46:42.159469967Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl@sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6 created=2026-07-18T09:13:04.979611301Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer@sha256:cffacd4e5f6ff12716575c6a59716bd78abcac3b7d648d3f4114ae41df075dc4 created=2026-08-21T12:29:26.146607136Z
+
+Run: rayls init --public-chain local --no-blockscout (pulled images, hub-less lean stack, 1 privacy node) ; certs-init generated on host because container DNS blocked apk; then rayls start; rayls verify public-chain
+Host: cloud Linux container, 4 vCPU, 15 GB RAM

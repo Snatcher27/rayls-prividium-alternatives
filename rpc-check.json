@@ -1,0 +1,29 @@
+{
+ "sovereign_chainId": 12345,
+ "sovereign_block": 375,
+ "public_chainId": 7331,
+ "public_block": 395,
+ "sovereign_token_balance_recipient": 0,
+ "sovereign_token_totalSupply": 100000000000000000000,
+ "public_mirror_balance_recipient": 100000000000000000000,
+ "public_mirror_totalSupply": 100000000000000000000,
+ "public_getCode_of_sovereign_token_len": 2,
+ "public_lookup_of_sovereign_bridge_tx": null,
+ "sovereign_bridge_tx_status": "0x1",
+ "sovereign_bridge_tx_block": 327,
+ "sovereign_bridge_tx_log_emitters": [
+  "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+  "0x96f3ce39ad2bfdcf92c0f6e2c2cabf83874660fc"
+ ],
+ "public_mirror_transfer_logs": [
+  {
+   "tx": "0xcdd1bff099618bbebabea2a11ef95f1d2343bb7def215a690e950b3d7210cec7",
+   "block": 351,
+   "from": "0x0000000000000000000000000000000000000000",
+   "to": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+   "value": 100000000000000000000,
+   "tx_sender": "0xc10fd7e3bbb733bc56a108cd6491a244d69e7d27",
+   "tx_to": "0x9a9f2ccfde556a7e9ff0848998aa4a0cfd8863ae"
+  }
+ ]
+}
