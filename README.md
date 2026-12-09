@@ -1,5 +1,11 @@
 # What are the alternatives to ZKsync Prividium?
 
+![Title card: What are the alternatives to ZKsync Prividium? Linea Enterprise, Polygon CDK, Canton Network, Besu + Paladin, Avalanche Evergreen, Rayls Sovereign.](images/cover.png)
+
+*Six alternatives compared on who can see a transaction and what reaches a public chain.*
+
+> This repo is the cross-post and evidence pack for my Medium article (link added after publishing). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI log, the RPC check script and image digests.
+
 *Facts checked 9 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
 
 The closest alternatives to ZKsync Prividium are other private ZK validiums (Linea Enterprise and Polygon CDK), Canton Network, Hyperledger Besu with the Paladin privacy framework, Avalanche Evergreen L1s, and Rayls Sovereign. All of them give a bank or market operator a chain the public can't read, but they differ on who inside the system can see a transaction, what (if anything) is anchored to a public chain, and how an asset gets from the private chain to a public one.
@@ -20,6 +26,10 @@ Below is a side-by-side table, a short and fair description of each option, and 
 | Status (Dec 2026) | Core open-sourced Sep 2026; Bundesbank self-hosted test (announced) | Public L1 with Global Synchronizer (Canton docs) | Paladin is an LFDT project since Nov 2025 | Spruce testnet; Intain marketplace live (Ava Labs) | Axyl since Jul 2026; public-chain route documented and run in my local test |
 
 Each row is sourced in the platform sections that follow.
+
+![Diagram of seven private-chain options and what each sends to a public chain by default: proofs for the validiums, nothing for Canton, Besu plus Paladin and Evergreen, and only bridged tokens for Rayls Sovereign.](images/lanes.png)
+
+*What leaves the private chain by default. Solid line: sent by design. Dashed: nothing sent unless you build it. Sources: each provider's docs, checked 9 Dec 2026.*
 
 ## What Prividium is, so you know what you are replacing
 
@@ -105,6 +115,10 @@ The question I wanted to answer: does the documented lock-and-mint route behave 
 
 What I ran, on 9 December 2026: the official [rayls-sovereign-cli](https://github.com/raylsnetwork/rayls-sovereign-cli) at commit `c356f92` (26 Aug 2026), with `rayls init --public-chain local --no-blockscout` and then `rayls verify public-chain`. This starts one Sovereign privacy node (Axyl, chain ID 12345) and an in-stack Axyl public chain (chain ID 7331), using Rayls' published images. The test deploys a fresh ERC-20, registers and activates it, waits for the public relayer to deploy the mirror, and bridges 100 tokens.
 
+![Terminal output of rayls verify public-chain showing eight steps and the final summary with token addresses and a balance of 100 tokens on chain 7331.](images/term.png)
+
+*CLI output from my run on 9 Dec 2026, taken from the log. Full log on GitHub.*
+
 What the CLI reported, start to finish in 77 seconds (15:15:16 to 15:16:33 UTC):
 
 | Step | Result |
@@ -115,6 +129,10 @@ What the CLI reported, start to finish in 77 seconds (15:15:16 to 15:16:33 UTC):
 | Mirror deployed by relayer on public chain | `0xBC985EE911E040C9DD9D14173c54d7Ce50fFe690` |
 | `teleportToPublicChain` 100 tokens | tx `0xa3da1a6f…5ee7b`, destination chain 7331 |
 | Final public balance of recipient | 100 × 10^18 |
+
+![Two-chain diagram: on the local Rayls Sovereign chain 100 tokens are locked in the token contract; on the public chain one mint of 100 goes to the recipient. Recipient and amount are visible publicly; the Sovereign transaction hash and other transactions are not.](images/bridge.png)
+
+*Lock on the Sovereign side, mint on the public side. What a public-chain observer could and could not see in my run.*
 
 I then queried both chains' RPCs directly, without the CLI:
 
