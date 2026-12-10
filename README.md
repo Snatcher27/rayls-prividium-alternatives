@@ -205,4 +205,4 @@ In my local Rayls test, the public chain recorded a mint showing recipient and a
 - Rayls CLI: [rayls-sovereign-cli on GitHub](https://github.com/raylsnetwork/rayls-sovereign-cli)
 - My run: [EVIDENCE.md in this repo](EVIDENCE.md)
 
-Disclosure: I take part in the Rayls community programme (The Rail). This is a technical comparison, not investment advice.
+Disclosure: This is a technical comparison, not investment advice.
