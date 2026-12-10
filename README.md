@@ -4,7 +4,7 @@
 
 *Six alternatives compared on who can see a transaction and what reaches a public chain.*
 
-> This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI log, the RPC check script and image digests.
+> This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI log, the RPC check script and image digests.
 
 *Facts checked 9 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
 
