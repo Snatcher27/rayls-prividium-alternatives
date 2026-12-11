@@ -16,6 +16,8 @@ Below is a side-by-side table, a short description of each option, and one check
 
 ## ZKsync Prividium alternatives compared
 
+Prividium, Linea Enterprise and Polygon CDK post proofs to a public chain; Canton, Besu + Paladin, Avalanche Evergreen and Rayls Sovereign send nothing to a public chain by default.
+
 | | ZKsync Prividium | Canton Network | Besu + Paladin | Avalanche Evergreen L1 | Rayls Sovereign |
 |---|---|---|---|---|---|
 | Chain model | Private ZKsync chain (Validium) run by the institution | Network of participant nodes coordinated by synchronizers | Permissioned Besu network with a Paladin sidecar | Permissioned Avalanche L1 | EVM chain run by one institution behind its firewall |
@@ -70,7 +72,7 @@ This table covers EEA members only, so Canton, Avalanche and Rayls are not in it
 
 ## Canton Network: privacy by data distribution, not by an operator
 
-Canton takes the opposite approach to Prividium. There is no single operator database. In Canton, "state and transactions are distributed only to the nodes specified in the smart contracts," and a transaction is split into views so that "different parties in the same transaction see only their relevant portions." This is sub-transaction privacy. Contracts are written in Daml, not Solidity, and a Global Synchronizer run by Super Validators coordinates the public network ([Canton docs](https://docs.canton.network/overview/understand/what-is-canton)).
+Canton Network is a network of participant nodes where each party receives only its own view of a transaction, so there is no single operator database. In Canton, "state and transactions are distributed only to the nodes specified in the smart contracts," and a transaction is split into views so that "different parties in the same transaction see only their relevant portions." This is sub-transaction privacy. Contracts are written in Daml, not Solidity, and a Global Synchronizer run by Super Validators coordinates the public network ([Canton docs](https://docs.canton.network/overview/understand/what-is-canton)).
 
 The most detailed independent comparison I found is L2BEAT's "Canton vs Prividium" (28 April 2026, now at ethbeat.org). Its summary: "One trusts the institutions. The other trusts the math." Prividium's operator cannot post a fraudulent state transition, because the proof would fail on Ethereum. The report adds that this "sits inside an upgradeable frame," since the verifier can be upgraded. Canton's advantage is that "no operator sits between counterparties reading everything in plaintext." The report also flags a limit on Canton's privacy: for a Daml Finance holding, the token issuer "in practice sees every transfer of the asset" ([L2BEAT/ETHBEAT](https://ethbeat.org/publications/canton-vs-prividium)).
 
@@ -98,18 +100,20 @@ Here privacy comes from who runs validators. There is no ZK proof of correct exe
 
 ## Rayls Sovereign: an institution-run EVM chain with a documented public-chain route
 
-Rayls Sovereign has the same basic shape as Prividium. One institution runs an EVM chain in its own environment: "No external party has access to a Rayls Sovereign ledger. It is installed within the institution's own environment, behind its own firewalls" ([Rayls Sovereign intro](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Since July 2026 the chain runs on Reth with Axyl, a BFT consensus derived from Narwhal and Bullshark. Axyl replaced Geth and Clique proof of authority ([Meet Axyl](https://docs.rayls.com/docs/meet-axyl-the-consensus-behind-rayls?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
+Rayls Sovereign is an EVM chain that one institution runs behind its own firewall, with a documented lock-and-mint route to the Rayls Public Chain (chain ID 72957, mainnet since 30 April 2026). The docs say: "No external party has access to a Rayls Sovereign ledger. It is installed within the institution's own environment, behind its own firewalls" ([Rayls Sovereign intro](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Since July 2026 the chain runs on Reth with Axyl, a BFT consensus derived from Narwhal and Bullshark. Axyl replaced Geth and Clique proof of authority ([Meet Axyl](https://docs.rayls.com/docs/meet-axyl-the-consensus-behind-rayls?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 
 What it does differently from Prividium:
 
 - Integrity comes from the institution's own Axyl BFT committee, not from proofs posted to Ethereum. In a multi-bank Private Network, each chain also "posts every block header of its chain to the Hub" ([Private Network architecture](https://docs.rayls.com/docs/private-network-architecture?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). If you need a correctness proof verified on Ethereum, Prividium is the fit. Rayls checks integrity inside the institution's own committee.
-- It has two documented connection routes. The Private Network route links several Sovereign chains through a Private Network Hub, which still runs Besu with proof of authority. The Public Chain route is "a direct one-to-one path between a Rayls Sovereign ledger and a single public chain," with its own contracts and relayer ([Connecting to the Public Chain](https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
+- Rayls Sovereign has two documented connection routes. The Private Network route links several Sovereign chains through a Private Network Hub, which still runs Besu with proof of authority. The Public Chain route is "a direct one-to-one path between a Rayls Sovereign ledger and a single public chain," with its own contracts and relayer ([Connecting to the Public Chain](https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 - Bridging is gated by registration. `teleportToPublicChain` requires the caller to be registered in `RNUserGovernanceV1` (an `onlyRegisteredUsers` modifier). The docs say this is how "KYC and compliance requirements are carried into the bridge itself." This is a design element. How strong the KYC is depends on how the institution registers its users.
 - The auditor model is network-wide. In a Private Network, the operator (usually a central bank, a clearing house or a group parent) holds each participant's view key. It can read every transfer that crosses the Hub but cannot spend. The docs set two limits: "There are no scoped view keys," and the operator does not see "activity inside a member's own chain that never crosses the Hub" ([Enygma privacy and auditing](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Auditing](https://docs.rayls.com/docs/auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Prividium's per-role selective disclosure is finer-grained. Rayls gives a supervisor one near-real-time view of the whole network.
 
 The public end of the route is the Rayls Public Chain, an EVM L1 with USDr gas, chain ID 72957, on mainnet since 30 April 2026. Enygma Public (shielded payments) is a testnet pilot ([Rayls Public Chain](https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 
 ## What I checked myself: bridging a token out of a local Rayls Sovereign chain
+
+In my 9 December 2026 test with the official Rayls CLI, 100 tokens bridged from a local Rayls Sovereign chain were locked on the Sovereign side and minted once on the public side. None of the Sovereign chain's 159 transactions appeared on the public chain; only the recipient and amount were visible.
 
 The question I wanted to answer: does the documented lock-and-mint route behave as described, and what does a public-chain observer actually see?
 
@@ -151,6 +155,8 @@ Scope and limits of this check:
 The logs, RPC check script and image digests are in [EVIDENCE.md](EVIDENCE.md) and the files next to it.
 
 ## How to choose a Prividium alternative
+
+The right Prividium alternative depends on whether you need proofs anchored to a public chain, who may see all the data, and which toolchain your team already runs.
 
 - You need validity proofs of the operator's execution anchored to a public chain: Prividium, Linea Enterprise or a Polygon CDK validium.
 - No single operator should see everything, and Daml is acceptable: Canton.
