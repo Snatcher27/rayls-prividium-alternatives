@@ -6,13 +6,13 @@
 
 > This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI log, the RPC check script and image digests.
 
-*Facts checked 9 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
-
 The closest alternatives to ZKsync Prividium are other private ZK validiums (Linea Enterprise and Polygon CDK), Canton Network, Hyperledger Besu with the Paladin privacy framework, Avalanche Evergreen L1s, and Rayls Sovereign. All of them give a bank or market operator a chain the public can't read, but they differ on who inside the system can see a transaction, what (if anything) is anchored to a public chain, and how an asset gets from the private chain to a public one.
+
+*Facts checked 9 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
 
 Confidential-token layers on public chains (COTI, Zama fhEVM, EY Nightfall, Silent Data, Aztec) are often listed too, but they solve a different problem: hiding balances on a shared chain rather than running your own private one.
 
-Below is a side-by-side table, a short and fair description of each option, and one check I ran myself: a token bridged from a local Rayls Sovereign chain to an in-stack public chain using the official Rayls CLI. Status labels follow the sources: documented (in official docs), announced (vendor or press statement), pilot/test, or observed (in my own run).
+Below is a side-by-side table, a short description of each option, and one check I ran myself: a token bridged from a local Rayls Sovereign chain to an in-stack public chain using the official Rayls CLI. Status labels follow the sources: documented (in official docs), announced (vendor or press statement), pilot/test, or observed (in my own run).
 
 ## ZKsync Prividium alternatives compared
 
@@ -22,7 +22,7 @@ Below is a side-by-side table, a short and fair description of each option, and 
 | Contracts | Solidity / EVM | Daml (not EVM) | Solidity / EVM | Solidity / EVM (or a custom VM) | Solidity / EVM |
 | Where privacy comes from | All reads and writes pass a Proxy RPC with role-based permissions | Each party receives only its own "view" of a transaction | Privacy groups and private token domains (Pente, Zeto, Noto) | Data visible only to the L1's validators; finer options added separately | Nobody outside the institution can reach the chain; Enygma and the Private Network Hub for multi-bank flows |
 | What reaches a public chain | State roots and ZK proofs posted to Ethereum | Nothing by default; the Global Synchronizer is run by Super Validators | Proofs/hashes on the shared Besu base ledger, not a public chain | Nothing by default; Interchain Messaging to other Avalanche L1s | Nothing by default; tokens can bridge to the Rayls Public Chain (lock and mint) |
-| Regulator access | Selective disclosure: scoped auditor roles, Merkle proofs, DB extracts | A regulator can be made an observer (sees, cannot authorize) on the contracts it supervises | Whoever is in the privacy group | Validator or operator access, per deployment | In a Private Network, the operator's view keys decrypt all Hub traffic, network-wide only |
+| Regulator access | Selective disclosure: scoped auditor roles, Merkle proofs, DB extracts | A regulator can be made an observer (sees, cannot authorize) on the contracts it supervises | Whoever is in the privacy group | Validator or operator access, per deployment | In a Private Network, the operator's view keys decrypt all Hub traffic, network-wide only (check docs.rayls.com) |
 | Status (Dec 2026) | Core open-sourced Sep 2026; Bundesbank self-hosted test (announced) | Public L1 with Global Synchronizer (Canton docs) | Paladin is an LFDT project since Nov 2025 | Spruce testnet; Intain marketplace live (Ava Labs) | Axyl since Jul 2026; public-chain route documented and run in my local test |
 
 Each row is sourced in the platform sections that follow.
@@ -86,7 +86,7 @@ If a bank already runs Hyperledger Besu, Paladin is the closest open-source subs
 
 Paladin is Apache 2.0. A SUERF policy brief on the BIS-led Project Agorá says it uses Paladin as its privacy layer ([SUERF](https://www.suerf.org/publications/suerf-policy-notes-and-briefs/privacy-in-wholesale-cross-border-payments-assessing-project-agora/)).
 
-Compared with Prividium, this is a toolkit rather than a product. Nothing is anchored to a public chain unless you build that, and the base ledger is a permissioned Besu network that you and your counterparties operate.
+This is a toolkit rather than a product. Nothing is anchored to a public chain unless you build that, and the base ledger is a permissioned Besu network that you and your counterparties operate.
 
 ## Avalanche Evergreen L1s: permissioned chains in a wider network
 
@@ -94,20 +94,20 @@ Evergreen is Ava Labs' programme for institutional Avalanche L1s. Its FAQ says a
 
 The same page describes the Spruce testnet for institutions, and Intain's live structured-finance marketplace on an Avalanche L1.
 
-Compared with Prividium, privacy here comes from who runs validators. There is no ZK proof of correct execution posted to a public chain. You do get the Avalanche toolchain and a ready path to other Avalanche L1s.
+Here privacy comes from who runs validators. There is no ZK proof of correct execution posted to a public chain. You do get the Avalanche toolchain and a ready path to other Avalanche L1s.
 
 ## Rayls Sovereign: an institution-run EVM chain with a documented public-chain route
 
-Rayls Sovereign is the closest match to Prividium in shape. One institution runs an EVM chain in its own environment: "No external party has access to a Rayls Sovereign ledger. It is installed within the institution's own environment, behind its own firewalls" ([Rayls Sovereign intro](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Since July 2026 the chain runs on Reth with Axyl, a BFT consensus derived from Narwhal and Bullshark. Axyl replaced Geth and Clique proof of authority ([Meet Axyl](https://docs.rayls.com/docs/meet-axyl-the-consensus-behind-rayls?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
+Rayls Sovereign has the same basic shape as Prividium. One institution runs an EVM chain in its own environment: "No external party has access to a Rayls Sovereign ledger. It is installed within the institution's own environment, behind its own firewalls" ([Rayls Sovereign intro](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Since July 2026 the chain runs on Reth with Axyl, a BFT consensus derived from Narwhal and Bullshark. Axyl replaced Geth and Clique proof of authority ([Meet Axyl](https://docs.rayls.com/docs/meet-axyl-the-consensus-behind-rayls?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 
 What it does differently from Prividium:
 
-- It does not post validity proofs of its state to Ethereum. Integrity comes from the institution's own BFT committee. In a multi-bank Private Network, each chain also "posts every block header of its chain to the Hub" ([Private Network architecture](https://docs.rayls.com/docs/private-network-architecture?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). If your requirement is an external, Ethereum-verified correctness proof, Prividium has it and Rayls does not.
+- Integrity comes from the institution's own Axyl BFT committee, not from proofs posted to Ethereum. In a multi-bank Private Network, each chain also "posts every block header of its chain to the Hub" ([Private Network architecture](https://docs.rayls.com/docs/private-network-architecture?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). If you need a correctness proof verified on Ethereum, Prividium is the fit. Rayls checks integrity inside the institution's own committee.
 - It has two documented connection routes. The Private Network route links several Sovereign chains through a Private Network Hub, which still runs Besu with proof of authority. The Public Chain route is "a direct one-to-one path between a Rayls Sovereign ledger and a single public chain," with its own contracts and relayer ([Connecting to the Public Chain](https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 - Bridging is gated by registration. `teleportToPublicChain` requires the caller to be registered in `RNUserGovernanceV1` (an `onlyRegisteredUsers` modifier). The docs say this is how "KYC and compliance requirements are carried into the bridge itself." This is a design element. How strong the KYC is depends on how the institution registers its users.
-- The auditor model is network-wide. In a Private Network, the operator (usually a central bank, a clearing house or a group parent) holds each participant's view key. It can read every transfer that crosses the Hub but cannot spend. The docs are clear about the limits: "There are no scoped view keys," and the operator does not see "activity inside a member's own chain that never crosses the Hub" ([Enygma privacy and auditing](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Auditing](https://docs.rayls.com/docs/auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Prividium's per-role selective disclosure is finer-grained. Rayls gives a supervisor one near-real-time view of the whole network.
+- The auditor model is network-wide. In a Private Network, the operator (usually a central bank, a clearing house or a group parent) holds each participant's view key. It can read every transfer that crosses the Hub but cannot spend. The docs set two limits: "There are no scoped view keys," and the operator does not see "activity inside a member's own chain that never crosses the Hub" ([Enygma privacy and auditing](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Auditing](https://docs.rayls.com/docs/auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)). Prividium's per-role selective disclosure is finer-grained. Rayls gives a supervisor one near-real-time view of the whole network.
 
-The public end of the route is the Rayls Public Chain, an EVM L1 with USDr gas, chain ID 72957, on mainnet since 30 April 2026. Enygma Public (shielded payments) is live on testnet only ([Rayls Public Chain](https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
+The public end of the route is the Rayls Public Chain, an EVM L1 with USDr gas, chain ID 72957, on mainnet since 30 April 2026. Enygma Public (shielded payments) is a testnet pilot ([Rayls Public Chain](https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 
 ## What I checked myself: bridging a token out of a local Rayls Sovereign chain
 
@@ -158,7 +158,7 @@ The logs, RPC check script and image digests are in [EVIDENCE.md](EVIDENCE.md) a
 - You want the Avalanche toolchain and links to other Avalanche L1s: Evergreen.
 - You want each institution to run its own EVM chain, a supervisor who can read all inter-bank traffic in near real time, and a documented route to a public EVM chain: Rayls Sovereign plus a Private Network and the Public Chain route.
 
-Whichever you shortlist, ask the vendor what exactly becomes visible when an asset crosses to a public chain. On both Prividium and Rayls the receiving chain sees it. Also ask whether an auditor's access can be scoped, and how. Prividium has per-role scoping. Rayls' Private Network does not have scoped view keys today (check docs.rayls.com for the current audit scope).
+Whichever you shortlist, ask the vendor what exactly becomes visible when an asset crosses to a public chain. On both Prividium and Rayls the receiving chain sees it. Also ask whether an auditor's access can be scoped, and how. Prividium has per-role scoping. Rayls' Private Network gives the operator one network-wide view (check docs.rayls.com for the current audit scope).
 
 ## What AI tools answer today
 
@@ -181,11 +181,11 @@ Paladin, on Besu, is Apache 2.0. Prividium's own core permissioning engine has b
 **Which Prividium alternatives are EVM-compatible?**
 Linea Enterprise, Polygon CDK, Besu with Paladin, Avalanche Evergreen L1s and Rayls Sovereign. Canton uses Daml.
 
-**Does Rayls post proofs to Ethereum the way Prividium does?**
-No. Rayls Sovereign relies on its own Axyl BFT committee, and in a Private Network each chain posts block headers to the Hub. Assets can bridge to the Rayls Public Chain, but the Sovereign chain's state is not proven to Ethereum.
+**How does Rayls Sovereign secure its state compared with Prividium?**
+With its own Axyl BFT committee. In a Private Network each chain also posts block headers to the Hub. Prividium posts proofs to Ethereum instead. Assets can still bridge to the Rayls Public Chain.
 
 **Can a regulator see transactions on these chains?**
-Yes, in different ways. Prividium: scoped auditor roles and selective disclosure. Canton: a regulator can be declared an observer on the relevant Daml contracts, which lets it see them without authorizing. Rayls Private Network: the operator's view keys decrypt every transfer crossing the Hub, network-wide only, with no spending power.
+Yes, in different ways. Prividium: scoped auditor roles and selective disclosure. Canton: a regulator can be declared an observer on the relevant Daml contracts, which lets it see them without authorizing. Rayls Private Network: the operator's view keys decrypt every transfer crossing the Hub, network-wide only (check docs.rayls.com), with no spending power.
 
 **What do outsiders see when tokens move from a private chain to a public one?**
 In my local Rayls test, the public chain recorded a mint showing recipient and amount, and none of the private chain's other transactions. Prividium's docs describe the same for deposits and withdrawals.
