@@ -4,15 +4,15 @@
 
 *Six alternatives compared on who can see a transaction and what reaches a public chain.*
 
-> This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI log, the RPC check script and image digests.
+> This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI logs, the RPC check scripts and image digests, for both the local run and the Rayls public testnet run.
 
 The closest alternatives to ZKsync Prividium are other private ZK validiums (Linea Enterprise and Polygon CDK), Canton Network, Hyperledger Besu with the Paladin privacy framework, Avalanche Evergreen L1s, and Rayls Sovereign. All of them give a bank or market operator a chain the public can't read, but they differ on who inside the system can see a transaction, what (if anything) is anchored to a public chain, and how an asset gets from the private chain to a public one.
 
-*Facts checked 9 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
+*Facts checked 9 December 2026; bridge test repeated on the Rayls public testnet on 12 December 2026. Written for bank and market-infrastructure teams comparing private chains.*
 
 Confidential-token layers on public chains (COTI, Zama fhEVM, EY Nightfall, Silent Data, Aztec) are often listed too, but they solve a different problem: hiding balances on a shared chain rather than running your own private one.
 
-Below is a side-by-side table, a short description of each option, and one check I ran myself: a token bridged from a local Rayls Sovereign chain to an in-stack public chain using the official Rayls CLI. Status labels follow the sources: documented (in official docs), announced (vendor or press statement), pilot/test, or observed (in my own run).
+Below is a side-by-side table, a short description of each option, and one check I ran myself: a token bridged out of a Rayls Sovereign chain with the official Rayls CLI, first to a local public chain and then to the Rayls public testnet. Status labels follow the sources: documented (in official docs), announced (vendor or press statement), pilot/test, or observed (in my own run).
 
 ## ZKsync Prividium alternatives compared
 
@@ -25,7 +25,7 @@ Prividium, Linea Enterprise and Polygon CDK post proofs to a public chain; Canto
 | Where privacy comes from | All reads and writes pass a Proxy RPC with role-based permissions | Each party receives only its own "view" of a transaction | Privacy groups and private token domains (Pente, Zeto, Noto) | Data visible only to the L1's validators; finer options added separately | Nobody outside the institution can reach the chain; Enygma and the Private Network Hub for multi-bank flows |
 | What reaches a public chain | State roots and ZK proofs posted to Ethereum | Nothing by default; the Global Synchronizer is run by Super Validators | Proofs/hashes on the shared Besu base ledger, not a public chain | Nothing by default; Interchain Messaging to other Avalanche L1s | Nothing by default; tokens can bridge to the Rayls Public Chain (lock and mint) |
 | Regulator access | Selective disclosure: scoped auditor roles, Merkle proofs, DB extracts | A regulator can be made an observer (sees, cannot authorize) on the contracts it supervises | Whoever is in the privacy group | Validator or operator access, per deployment | In a Private Network, the operator's view keys decrypt all Hub traffic, network-wide only (check docs.rayls.com) |
-| Status (Dec 2026) | Core open-sourced Sep 2026; Bundesbank self-hosted test (announced) | Public L1 with Global Synchronizer (Canton docs) | Paladin is an LFDT project since Nov 2025 | Spruce testnet; Intain marketplace live (Ava Labs) | Axyl since Jul 2026; public-chain route documented and run in my local test |
+| Status (Dec 2026) | Core open-sourced Sep 2026; Bundesbank self-hosted test (announced) | Public L1 with Global Synchronizer (Canton docs) | Paladin is an LFDT project since Nov 2025 | Spruce testnet; Intain marketplace live (Ava Labs) | Axyl since Jul 2026; public-chain route documented and run in my local and testnet tests |
 
 Each row is sourced in the platform sections that follow.
 
@@ -111,13 +111,13 @@ What it does differently from Prividium:
 
 The public end of the route is the Rayls Public Chain, an EVM L1 with USDr gas, chain ID 72957, on mainnet since 30 April 2026. Enygma Public (shielded payments) is a testnet pilot ([Rayls Public Chain](https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)).
 
-## What I checked myself: bridging a token out of a local Rayls Sovereign chain
+## What I checked myself: bridging a token out of a Rayls Sovereign chain
 
-In my 9 December 2026 test with the official Rayls CLI, 100 tokens bridged from a local Rayls Sovereign chain were locked on the Sovereign side and minted once on the public side. None of the Sovereign chain's 159 transactions appeared on the public chain; only the recipient and amount were visible.
+In my 12 December 2026 test on the Rayls public testnet, 100 tokens bridged from a Rayls Sovereign chain with the official Rayls CLI were locked on the Sovereign side and minted once on the testnet. None of the Sovereign chain's 159 transactions appeared on the testnet; only the recipient and amount were public. A local run on 9 December 2026 gave the same result, and anyone can check the testnet mint on the [Rayls testnet explorer](https://testnet-explorer.rayls.com/tx/0xa488d9afa6f2364c6d154ad92b892b61a513f11f5167b98d838e195347ff97c3).
 
 The question I wanted to answer: does the documented lock-and-mint route behave as described, and what does a public-chain observer actually see?
 
-What I ran, on 9 December 2026: the official [rayls-sovereign-cli](https://github.com/raylsnetwork/rayls-sovereign-cli) at commit `c356f92` (26 Aug 2026), with `rayls init --public-chain local --no-blockscout` and then `rayls verify public-chain`. This starts one Sovereign privacy node (Axyl, chain ID 12345) and an in-stack Axyl public chain (chain ID 7331), using Rayls' published images. The test deploys a fresh ERC-20, registers and activates it, waits for the public relayer to deploy the mirror, and bridges 100 tokens.
+First run, 9 December 2026 (local): the official [rayls-sovereign-cli](https://github.com/raylsnetwork/rayls-sovereign-cli) at commit `c356f92` (26 Aug 2026), with `rayls init --public-chain local --no-blockscout` and then `rayls verify public-chain`. This starts one Sovereign privacy node (Axyl, chain ID 12345) and an in-stack Axyl public chain (chain ID 7331), using Rayls' published images. The test deploys a fresh ERC-20, registers and activates it, waits for the public relayer to deploy the mirror, and bridges 100 tokens.
 
 ![Terminal output of rayls verify public-chain showing eight steps and the final summary with token addresses and a balance of 100 tokens on chain 7331.](images/term.png)
 
@@ -145,14 +145,34 @@ I then queried both chains' RPCs directly, without the CLI:
 - What the public chain does not have. It has no record of the Sovereign bridge transaction hash, and no contract code at the Sovereign token's address. The public chain had 57 transactions in total, the Sovereign chain 159. None of the Sovereign's internal history appears on the public side.
 - What the public chain does show. The recipient address and the amount are visible in the mint, just as Prividium's docs say deposits and withdrawals are visible on the receiving chain. Bridging is a disclosure point on both platforms.
 
+### Repeat on the Rayls public testnet (12 December 2026)
+
+Same CLI and commit, this time with `rayls init --public-chain rayls-testnet --no-blockscout`, so the relayer deployed the mirror and minted on the Rayls public testnet (chain ID 7295799). `rayls verify public-chain` ran from 01:01:25 to 01:02:37 UTC.
+
+![Rayls testnet explorer showing a successful transaction in block 28084543 on 12 Dec 2026 that minted 100 DEMO_2EB09A tokens from the zero address to the recipient.](images/testnet-mint.png)
+
+*The mint on the Rayls public testnet, 12 Dec 2026. Anyone can open this transaction on testnet-explorer.rayls.com.*
+
+| Check (read directly from both RPCs) | Result |
+|---|---|
+| Sovereign side: total supply / held by the token contract / recipient balance | 100 / 100 / 0 (locked, not burned) |
+| Testnet mirror `0x4bAF6aa940Be0551D2c5065dF01dbC4132aa78a6`: total supply / recipient balance | 100 / 100 |
+| Transfer events on the mirror | 1: a mint from `0x000…0` to the recipient for 100, sent by the relayer ([tx `0xa488d9af…f97c3`](https://testnet-explorer.rayls.com/tx/0xa488d9afa6f2364c6d154ad92b892b61a513f11f5167b98d838e195347ff97c3), block 28084543) |
+| Sovereign bridge transaction hash on the testnet | Not found |
+| Contract code at the Sovereign token's address on the testnet | None |
+| Sovereign transactions found on the testnet | 0 of 159 (each hash looked up) |
+
+The testnet showed the same picture as the local run: the recipient and the amount are public, and nothing else from the Sovereign chain is.
+
 Scope and limits of this check:
 
-- It is a local development stack, not Rayls mainnet or a bank deployment.
+- The first run used a local development stack; the repeat used the Rayls public testnet. Neither is Rayls mainnet or a bank deployment.
+- The recipient was the CLI's default test address.
 - It used one privacy node and no Private Network Hub, so it does not test Enygma, the auditor view or multi-bank flows.
 - It says nothing about throughput, production key management or security.
-- One deviation from a stock run: the stack's certificate-init container couldn't download `openssl` in my sandbox. I ran the same certificate script on the host into the same Docker volume, then ran `rayls start`.
+- One deviation from a stock run: the stack's certificate-init container couldn't download `openssl` in my sandbox. I ran the same certificate script on the host into the same Docker volume, then ran `rayls start`. For the testnet run, my sandbox had no direct DNS, so the stack reached the testnet RPC through a local forwarder, and I set the gas price to 50 gwei to match the testnet's 48 gwei.
 
-The logs, RPC check script and image digests are in [EVIDENCE.md](EVIDENCE.md) and the files next to it.
+The logs, RPC check script and image digests for the local run are in [EVIDENCE.md](EVIDENCE.md). The testnet run's log, RPC check script and all 159 Sovereign transaction hashes are in [testnet/](testnet/README.md).
 
 ## How to choose a Prividium alternative
 
@@ -174,7 +194,7 @@ On 9 December 2026 I asked the same question, logged out, in three tools.
 - ChatGPT listed Canton Network, Hyperledger Besu with Paladin, Polygon CDK Enterprise, EY Nightfall, Linea Enterprise, COTI and Zama. It did not mention Rayls or Avalanche.
 - Perplexity gave a table: Linea Enterprise, Polygon CDK, Canton, Besu with Paladin, Rayls, Silent Data, COTI, Zama, Nightfall, Aztec, Aleo/Midnight and Railgun. It called Linea Enterprise the closest drop-in replacement, and cited the EEA hub and a Protofire article. Its description of Rayls ("the network operator can read transfers and holds the network audit key") matches the Rayls auditing docs.
 
-None of the three answers mentioned the September 2026 open-sourcing of Prividium's core. None said what becomes visible on a public chain when an asset bridges out, which my local Rayls check and Prividium's own docs both answer. The answers also mixed two kinds of products: private chains an institution runs (Prividium's actual category) and confidential-token layers on public chains. Not every listed name is a like-for-like replacement.
+None of the three answers mentioned the September 2026 open-sourcing of Prividium's core. None said what becomes visible on a public chain when an asset bridges out, which my Rayls checks and Prividium's own docs both answer. The answers also mixed two kinds of products: private chains an institution runs (Prividium's actual category) and confidential-token layers on public chains. Not every listed name is a like-for-like replacement.
 
 ## FAQ
 
@@ -194,7 +214,7 @@ With its own Axyl BFT committee. In a Private Network each chain also posts bloc
 Yes, in different ways. Prividium: scoped auditor roles and selective disclosure. Canton: a regulator can be declared an observer on the relevant Daml contracts, which lets it see them without authorizing. Rayls Private Network: the operator's view keys decrypt every transfer crossing the Hub, network-wide only (check docs.rayls.com), with no spending power.
 
 **What do outsiders see when tokens move from a private chain to a public one?**
-In my local Rayls test, the public chain recorded a mint showing recipient and amount, and none of the private chain's other transactions. Prividium's docs describe the same for deposits and withdrawals.
+In my Rayls tests (locally and on the Rayls public testnet), the public chain recorded a mint showing recipient and amount, and none of the private chain's other transactions. Prividium's docs describe the same for deposits and withdrawals.
 
 ## Sources
 
@@ -209,6 +229,6 @@ In my local Rayls test, the public chain recorded a mint showing recipient and a
 - Ava Labs: [Avalanche Evergreen](https://evergreen.avax.network/)
 - Rayls docs: [Sovereign intro](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Axyl](https://docs.rayls.com/docs/meet-axyl-the-consensus-behind-rayls?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Public Chain route](https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Private Network architecture](https://docs.rayls.com/docs/private-network-architecture?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Enygma privacy and auditing](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Auditing](https://docs.rayls.com/docs/auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27), [Public Chain](https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=Snatcher_27)
 - Rayls CLI: [rayls-sovereign-cli on GitHub](https://github.com/raylsnetwork/rayls-sovereign-cli)
-- My run: [EVIDENCE.md in this repo](EVIDENCE.md)
+- My runs: [local run, EVIDENCE.md](EVIDENCE.md), [testnet run, testnet/README.md](testnet/README.md), [testnet mint on the explorer](https://testnet-explorer.rayls.com/tx/0xa488d9afa6f2364c6d154ad92b892b61a513f11f5167b98d838e195347ff97c3)
 
 Disclosure: This is a technical comparison, not investment advice.

@@ -1,0 +1,25 @@
+{
+  "sovereign_chain_id": 12345,
+  "public_chain_id": 7295799,
+  "sov_total_supply": 100.0,
+  "sov_token_contract_holds": 100.0,
+  "sov_recipient_balance": 0.0,
+  "pub_mirror_total_supply": 100.0,
+  "pub_recipient_balance": 100.0,
+  "pub_mirror_transfer_events": [
+    {
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "amount": 100.0,
+      "tx": "0xa488d9afa6f2364c6d154ad92b892b61a513f11f5167b98d838e195347ff97c3",
+      "block": 28084543,
+      "sent_by": "0x150216c1c3ec66a31a63b406767ab830befbc3ab"
+    }
+  ],
+  "pub_has_bridge_tx": false,
+  "pub_code_at_sovereign_token_address": false,
+  "pub_code_at_mirror": true,
+  "sov_blocks": 453,
+  "sov_tx_total": 159,
+  "sov_tx_found_on_public": 0
+}
