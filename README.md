@@ -5,6 +5,8 @@
 *Six alternatives compared on who can see a transaction and what reaches a public chain.*
 
 > This repo is the cross-post and evidence pack for my [Medium article](https://medium.com/@Snatcher_27/what-are-the-alternatives-to-zksync-prividium-bcaa9f583722). It has the same answer plus the raw files from the bridge run: [EVIDENCE.md](EVIDENCE.md), the CLI logs, the RPC check scripts and image digests, for both the local run and the Rayls public testnet run.
+>
+> Video walkthrough (5 min, with the testnet test): [What are the alternatives to ZKsync Prividium? on YouTube](https://www.youtube.com/watch?v=AyNNA_g9K9s)
 
 The closest alternatives to ZKsync Prividium are other private ZK validiums (Linea Enterprise and Polygon CDK), Canton Network, Hyperledger Besu with the Paladin privacy framework, Avalanche Evergreen L1s, and Rayls Sovereign. All of them give a bank or market operator a chain the public can't read, but they differ on who inside the system can see a transaction, what (if anything) is anchored to a public chain, and how an asset gets from the private chain to a public one.
 
